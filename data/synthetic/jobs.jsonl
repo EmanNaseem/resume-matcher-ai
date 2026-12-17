@@ -1,0 +1,60 @@
+{"created_at": "2026-01-16", "job_id": "J001", "preferred_skills": ["Excel", "CSS"], "required_skills": ["Python", "C++", "HTML"], "title": "Frontend Developer"}
+{"created_at": "2026-01-22", "job_id": "J002", "preferred_skills": ["machine learning"], "required_skills": ["NodeJS", "java", " PYTHON "], "title": "Business Analyst"}
+{"created_at": "2026-06-19", "job_id": "J003", "preferred_skills": [], "required_skills": ["Data Analysis", "HTML", "Deep Learning"], "title": "Software Engineer"}
+{"created_at": "2026-03-01", "job_id": "J004", "preferred_skills": ["Power BI"], "required_skills": ["JavaScript", "data analysis", "Statistics"], "title": "Software Engineer"}
+{"created_at": "2026-02-12", "job_id": "J005", "preferred_skills": [], "required_skills": ["Excel", "SQL", "C++"], "title": "Backend Developer"}
+{"created_at": "2026-02-10", "job_id": "J006", "preferred_skills": ["JAVA", "Node.js", "Communication"], "required_skills": ["Statistics", "Power BI", "Excel"], "title": "Java Developer"}
+{"created_at": "2026-01-13", "job_id": "J007", "preferred_skills": ["Power BI", "Structured Query Language"], "required_skills": ["java", "Machine Learning", "Deep Learning"], "title": "Data Analyst"}
+{"created_at": "2026-02-05", "job_id": "J008", "preferred_skills": ["Python Programming", "Excel"], "required_skills": ["node js", "Deep Learning", "SQL"], "title": "AI Engineer"}
+{"created_at": "2026-04-06", "job_id": "J009", "preferred_skills": [], "required_skills": ["python", "Communication", "Deep Learning"], "title": "Java Developer"}
+{"created_at": "2026-06-15", "job_id": "J010", "preferred_skills": [], "required_skills": ["Node.js", "Statistics", "Deep Learning"], "title": "Data Analyst"}
+{"created_at": "2026-01-08", "job_id": "J011", "preferred_skills": ["C++", "Power BI", "Statistics"], "required_skills": ["data analysis", "Java", "Deep Learning"], "title": "Python Developer"}
+{"created_at": "2026-03-17", "job_id": "J012", "preferred_skills": ["ML", "Statistics", "Data Analytics"], "required_skills": ["Deep Learning", "SQL", "Power BI"], "title": "Frontend Developer"}
+{"created_at": "2026-05-20", "job_id": "J013", "preferred_skills": ["JavaScript", "python", "java"], "required_skills": ["Deep Learning", "Statistics", "NodeJS"], "title": "Frontend Developer"}
+{"created_at": "2026-05-25", "job_id": "J014", "preferred_skills": [], "required_skills": ["C++", "Communication", "CSS"], "title": "Data Scientist"}
+{"created_at": "2026-05-16", "job_id": "J015", "preferred_skills": ["Python", "Power BI"], "required_skills": ["C++", "Data Analysis", "sql"], "title": "Backend Developer"}
+{"created_at": "2026-05-28", "job_id": "J016", "preferred_skills": ["Machine Learning", "HTML"], "required_skills": ["JavaScript", "Structured Query Language", "java"], "title": "Java Developer"}
+{"created_at": "2026-05-25", "job_id": "J017", "preferred_skills": ["Structured Query Language", "C++", "ML"], "required_skills": ["CSS", "Statistics", "Deep Learning"], "title": "Backend Developer"}
+{"created_at": "2026-01-24", "job_id": "J018", "preferred_skills": ["JavaScript"], "required_skills": ["Excel", "Deep Learning", "C++"], "title": "Business Analyst"}
+{"created_at": "2026-06-07", "job_id": "J019", "preferred_skills": [], "required_skills": ["JavaScript", "React", "machine learning"], "title": "Python Developer"}
+{"created_at": "2026-06-30", "job_id": "J020", "preferred_skills": ["Structured Query Language"], "required_skills": ["Data Analysis", "Power BI", "CSS"], "title": "Data Scientist"}
+{"created_at": "2026-03-28", "job_id": "J021", "preferred_skills": ["Power BI"], "required_skills": ["machine learning", "Deep Learning", "node js"], "title": "Data Analyst"}
+{"created_at": "2026-04-07", "job_id": "J022", "preferred_skills": ["CSS", "Excel"], "required_skills": ["HTML", "SQL", "Statistics"], "title": "AI Engineer"}
+{"created_at": "2026-06-06", "job_id": "J023", "preferred_skills": ["CSS", " PYTHON "], "required_skills": ["React", "Structured Query Language", "Statistics"], "title": "Backend Developer"}
+{"created_at": "2026-03-23", "job_id": "J024", "preferred_skills": ["sql"], "required_skills": ["ML", "Statistics", "JavaScript"], "title": "Data Scientist"}
+{"created_at": "2026-03-05", "job_id": "J025", "preferred_skills": ["HTML"], "required_skills": ["sql", "Deep Learning", "CSS"], "title": "Data Scientist"}
+{"created_at": "2026-04-23", "job_id": "J026", "preferred_skills": [], "required_skills": ["CSS", "Data Analysis", "C++"], "title": "Data Analyst"}
+{"created_at": "2026-01-19", "job_id": "J027", "preferred_skills": ["JavaScript", "Deep Learning", "Communication"], "required_skills": ["Power BI", "Statistics", "Excel"], "title": "Business Analyst"}
+{"created_at": "2026-02-13", "job_id": "J028", "preferred_skills": [], "required_skills": ["React", "Python", "Power BI"], "title": "Frontend Developer"}
+{"created_at": "2026-02-10", "job_id": "J029", "preferred_skills": ["node js", "Deep Learning", "Communication"], "required_skills": ["Power BI", "CSS", "JAVA"], "title": "Backend Developer"}
+{"created_at": "2026-03-18", "job_id": "J030", "preferred_skills": [], "required_skills": ["machine learning", "Power BI", "Communication"], "title": "Java Developer"}
+{"created_at": "2026-01-01", "job_id": "J031", "preferred_skills": ["React"], "required_skills": ["machine learning", "python", "Excel"], "title": "Business Analyst"}
+{"created_at": "2026-01-21", "job_id": "J032", "preferred_skills": ["HTML", "C++", "React"], "required_skills": ["SQL", "Data Analysis", "Deep Learning"], "title": "AI Engineer"}
+{"created_at": "2026-04-05", "job_id": "J033", "preferred_skills": ["Excel", "JavaScript", "CSS"], "required_skills": ["Machine Learning", "Data Analytics", "C++"], "title": "Frontend Developer"}
+{"created_at": "2026-02-08", "job_id": "J034", "preferred_skills": ["JavaScript"], "required_skills": ["Statistics", "python", "data analysis"], "title": "AI Engineer"}
+{"created_at": "2026-04-10", "job_id": "J035", "preferred_skills": [], "required_skills": ["sql", "HTML", "Power BI"], "title": "Business Analyst"}
+{"created_at": "2026-02-24", "job_id": "J036", "preferred_skills": ["JavaScript", "Data Analysis", "Java"], "required_skills": ["Communication", "React", "Machine Learning"], "title": "Software Engineer"}
+{"created_at": "2026-01-18", "job_id": "J037", "preferred_skills": ["JAVA"], "required_skills": ["Data Analysis", "python", "Excel"], "title": "Software Engineer"}
+{"created_at": "2026-01-04", "job_id": "J038", "preferred_skills": [], "required_skills": ["C++", "NodeJS", "Excel"], "title": "Business Analyst"}
+{"created_at": "2026-04-16", "job_id": "J039", "preferred_skills": ["Deep Learning", "React", "CSS"], "required_skills": ["Machine Learning", "Excel", "Structured Query Language"], "title": "Backend Developer"}
+{"created_at": "2026-06-08", "job_id": "J040", "preferred_skills": ["React", "Communication"], "required_skills": ["C++", "HTML", "JavaScript"], "title": "AI Engineer"}
+{"created_at": "2026-03-13", "job_id": "J041", "preferred_skills": ["CSS", "machine learning", " PYTHON "], "required_skills": ["JAVA", "Excel", "Power BI"], "title": "AI Engineer"}
+{"created_at": "2026-04-15", "job_id": "J042", "preferred_skills": ["SQL", "data analysis", "JavaScript"], "required_skills": ["machine learning", "Deep Learning", "Communication"], "title": "Data Scientist"}
+{"created_at": "2026-01-15", "job_id": "J043", "preferred_skills": ["Node.js", "SQL", "Java"], "required_skills": ["CSS", "Deep Learning", "Python"], "title": "Frontend Developer"}
+{"created_at": "2026-06-12", "job_id": "J044", "preferred_skills": ["Power BI"], "required_skills": ["JAVA", "JavaScript", "Python Programming"], "title": "Java Developer"}
+{"created_at": "2026-05-31", "job_id": "J045", "preferred_skills": [], "required_skills": ["Python Programming", "Machine Learning", "Power BI"], "title": "AI Engineer"}
+{"created_at": "2026-05-27", "job_id": "J046", "preferred_skills": ["Data Analysis", "Communication"], "required_skills": ["CSS", "SQL", "Deep Learning"], "title": "Data Analyst"}
+{"created_at": "2026-06-24", "job_id": "J047", "preferred_skills": ["Statistics"], "required_skills": ["JavaScript", "HTML", "ML"], "title": "Java Developer"}
+{"created_at": "2026-06-05", "job_id": "J048", "preferred_skills": [], "required_skills": ["Communication", "Statistics", "sql"], "title": "Machine Learning Engineer"}
+{"created_at": "2026-01-02", "job_id": "J049", "preferred_skills": ["Power BI", "JavaScript"], "required_skills": ["Node.js", "Excel", "Statistics"], "title": "Frontend Developer"}
+{"created_at": "2026-06-17", "job_id": "J050", "preferred_skills": ["JAVA", "JavaScript"], "required_skills": ["React", "data analysis", "HTML"], "title": "Data Analyst"}
+{"created_at": "2026-01-07", "job_id": "J051", "preferred_skills": ["C++", "ML"], "required_skills": ["Excel", "Structured Query Language", "NodeJS"], "title": "Python Developer"}
+{"created_at": "2026-02-13", "job_id": "J052", "preferred_skills": ["Deep Learning", "C++", " PYTHON "], "required_skills": ["React", "data analysis", "Excel"], "title": "Backend Developer"}
+{"created_at": "2026-01-23", "job_id": "J053", "preferred_skills": ["Structured Query Language"], "required_skills": ["React", "java", "JavaScript"], "title": "Frontend Developer"}
+{"created_at": "2026-03-17", "job_id": "J054", "preferred_skills": ["Data Analytics"], "required_skills": ["CSS", "machine learning", "Communication"], "title": "Software Engineer"}
+{"created_at": "2026-04-16", "job_id": "J055", "preferred_skills": ["HTML", "React", "CSS"], "required_skills": ["Machine Learning", "JavaScript", "python"], "title": "Backend Developer"}
+{"created_at": "2026-02-06", "job_id": "J056", "preferred_skills": [], "required_skills": ["data analysis", "Structured Query Language", "machine learning"], "title": "Data Scientist"}
+{"created_at": "2026-02-23", "job_id": "J057", "preferred_skills": ["JavaScript", "Communication"], "required_skills": ["Power BI", "C++", "Java"], "title": "Machine Learning Engineer"}
+{"created_at": "2026-04-20", "job_id": "J058", "preferred_skills": ["Deep Learning"], "required_skills": ["Power BI", "JavaScript", "C++"], "title": "Data Analyst"}
+{"created_at": "2026-02-27", "job_id": "J059", "preferred_skills": ["node js", "Machine Learning", "Power BI"], "required_skills": ["C++", "python", "Statistics"], "title": "Python Developer"}
+{"created_at": "2026-03-16", "job_id": "J060", "preferred_skills": ["Excel", "NodeJS"], "required_skills": ["React", "SQL", "Java"], "title": "Backend Developer"}
