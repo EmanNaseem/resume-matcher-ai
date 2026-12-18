@@ -74,3 +74,24 @@ synthetic datasets.
 ## License
 
 For educational purposes.
+## Validation and Testing
+
+The project includes automated tests to verify the reliability of synthetic data generation.
+
+### Test Coverage
+- **Reproducibility:** Confirms that two runs with seed 42 generate identical outputs.
+- **Dataset Counts:** Verifies the expected number of candidates, jobs, and application outcomes.
+- **Application References:** Checks that generated application records reference valid candidates and job postings.
+
+### Run Tests
+
+```bash
+python -m pytest -v
+```
+
+All tests should pass before submitting changes.
+
+### Expected Dataset Counts
+- Candidates: 300
+- Job Postings: 60
+- Application Outcomes: 1,200
