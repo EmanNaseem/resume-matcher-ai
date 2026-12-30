@@ -1,5 +1,6 @@
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ from ..taxonomy.normalizer import extract_skills
 
 CONFIG_PATH = Path(__file__).with_name("config.json")
 
-
+@lru_cache(maxsize=1)
 def load_config() -> dict[str, Any]:
     """Load and validate scoring configuration."""
     with CONFIG_PATH.open("r", encoding="utf-8") as file:
