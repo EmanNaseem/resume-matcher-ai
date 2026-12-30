@@ -1,6 +1,7 @@
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import TypedDict
 
@@ -9,7 +10,7 @@ class SkillExtractionResult(TypedDict):
     canonical_skills: list[str]
     matched_aliases: list[str]
 
-
+@lru_cache(maxsize=1)
 def load_taxonomy() -> dict[str, list[str]]:
     """Load the skill taxonomy from the project data directory."""
     project_root = Path(__file__).resolve().parents[3]
