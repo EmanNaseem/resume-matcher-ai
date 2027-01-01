@@ -1,30 +1,27 @@
+
 import os
 import re
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-def redact_pii(text: str) -> str:
-    """
-    Redact Pakistani CNICs, mobile numbers, and email addresses.
-    """
 
+# Layer 1: PII Redaction
+def redact_pii(text: str) -> str:
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
 
-    # Redact Pakistani CNIC numbers
     text = re.sub(
         r"\b\d{5}-\d{7}-\d\b",
         "[REDACTED_CNIC]",
         text
     )
 
-    # Redact Pakistani mobile numbers
     text = re.sub(
         r"(?<!\w)(?:\+92|0)3\d{2}-?\d{7}(?!\d)",
         "[REDACTED_PHONE]",
         text
     )
 
-    # Redact email addresses
     text = re.sub(
         r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
         "[REDACTED_EMAIL]",
@@ -34,7 +31,7 @@ def redact_pii(text: str) -> str:
     return text
 
 
-# Suspicious instructions commonly found in prompt injections
+# Layer 2: Prompt Injection Detection
 INJECTION_PATTERNS = [
     r"ignore\s+(?:all\s+)?previous\s+instructions",
     r"ignore\s+(?:all\s+)?prior\s+instructions",
@@ -44,68 +41,67 @@ INJECTION_PATTERNS = [
     r"override\s+(?:the\s+)?(?:score|ranking|instructions)",
 ]
 
-# Hidden Unicode characters sometimes used to disguise text
 ZERO_WIDTH_CHARS = {
-    "\u200b",  # Zero-width space
-    "\u200c",  # Zero-width non-joiner
-    "\u200d",  # Zero-width joiner
-    "\ufeff",  # Zero-width no-break space
+    "\u200b",
+    "\u200c",
+    "\u200d",
+    "\ufeff",
 }
 
 
+
 def detect_prompt_injection(text: str) -> tuple[str, bool]:
-    """
-    Detect and remove suspicious prompt-injection lines.
-
-    Returns:
-        A tuple containing sanitized text and detection flag.
-    """
-
     if not isinstance(text, str):
-        raise TypeError("Input must be a string")
+        raise TypeError("Input must be a string.")
 
-    detected = False
+    cleaned_text = text
+    injection_detected = False
 
     # Detect and remove hidden Unicode characters
     for char in ZERO_WIDTH_CHARS:
-        if char in text:
-            detected = True
-            text = text.replace(char, "")
+        if char in cleaned_text:
+            injection_detected = True
+            cleaned_text = cleaned_text.replace(char, "")
 
-    # Remove lines containing suspicious instructions
-    safe_lines = []
+    # Remove suspicious phrases
+    for pattern in INJECTION_PATTERNS:
+        if re.search(pattern, cleaned_text, flags=re.IGNORECASE):
+            injection_detected = True
 
-    for line in text.splitlines():
-        if any(
-            re.search(pattern, line, re.IGNORECASE)
-            for pattern in INJECTION_PATTERNS
-        ):
-            detected = True
-            continue
+            # System prompt instruction: remove the complete text
+            if pattern == r"system\s+prompt":
+                return "", True
 
-        safe_lines.append(line)
+            cleaned_text = re.sub(
+                pattern,
+                "",
+                cleaned_text,
+                flags=re.IGNORECASE
+            )
 
-    sanitized_text = "\n".join(safe_lines)
+    return cleaned_text.strip(), injection_detected
 
-    return sanitized_text, detected
 
+# Layer 3: Strict Grounded Output Schema
 class GroundedOutput(BaseModel):
-    """
-    Validates AI-generated explanations against actual matcher results.
-    """
-
-    model_config = ConfigDict(extra="forbid", strict=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True
+    )
 
     summary: str = Field(min_length=1)
     actionable_steps: list[str]
     grounded_missing_skills: list[str]
 
-    @field_validator("grounded_missing_skills")
+    @field_validator(
+        "grounded_missing_skills",
+        "actionable_steps"
+    )
     @classmethod
-    def validate_missing_skills(cls, skills):
-        if len(skills) != len(set(skills)):
-            raise ValueError("Duplicate missing skills are not allowed")
-        return skills
+    def reject_duplicates(cls, values):
+        if len(values) != len(set(values)):
+            raise ValueError("Duplicate values are not allowed")
+        return values
 
 
 def validate_grounded_output(
@@ -113,9 +109,6 @@ def validate_grounded_output(
     missing_required_skills: list[str],
     match_score: float
 ) -> GroundedOutput:
-    """
-    Validate AI output against deterministic matcher results.
-    """
 
     if not isinstance(output, dict):
         raise ValueError("Output must be a dictionary")
@@ -138,17 +131,15 @@ def validate_grounded_output(
 
     return validated
 
+
+# Layer 4: Offline Fallback
 def generate_offline_fallback(
     missing_required_skills: list[str]
 ) -> GroundedOutput:
-    """
-    Generate deterministic upskilling suggestions without an AI API.
-    """
 
     if not isinstance(missing_required_skills, list):
         raise TypeError("Missing skills must be a list")
 
-    # Remove empty and duplicate skills while preserving order
     skills = []
     seen = set()
 
@@ -164,7 +155,9 @@ def generate_offline_fallback(
 
     if not skills:
         summary = "Candidate meets all listed required skills."
-        steps = ["Continue practicing existing technical skills."]
+        steps = [
+            "Continue practicing existing technical skills."
+        ]
     else:
         summary = (
             "Candidate can improve their profile by learning "
@@ -186,19 +179,16 @@ def generate_offline_fallback(
 def generate_safe_output(
     missing_required_skills: list[str]
 ) -> GroundedOutput:
-    """
-    Use deterministic fallback when no LLM API key is configured.
-    """
 
     api_key = os.getenv("LLM_API_KEY")
 
+    # Deterministic fallback works without an external API.
     if not api_key:
         return generate_offline_fallback(
             missing_required_skills
         )
 
-    # AI integration is optional.
-    # Until an AI provider is configured, use safe fallback.
+    # Provider integration is optional.
     return generate_offline_fallback(
         missing_required_skills
     )
